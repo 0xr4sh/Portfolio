@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* Fonts (VT323 display + IBM Plex Mono body) are loaded via <link> in Base.astro's <head>. */
 
 *,
 *::before,
@@ -9,37 +9,80 @@
 }
 
 :root {
-  --bg: #0a0a0c;
-  --bg-raised: #131316;
-  --bg-code: #070708;
-  --text: #e6e4e1;
-  --text-dim: #8e8e98;
-  --accent: #ff3344;
-  --accent2: #9aa4b2;
+  /* ---- retro-terminal palette (shared with /assets/img/retro starfield reskin) ---- */
+  --space: #010007;
+  --ink: #e6e3fb;
+  --dim: #9d98c9;
+  --signal: #ff5fa6;
+  --cold: #9cbcff;
+  --violet: #c6a3ff;
+  --rule: #40307f;
+  --paper: rgba(3, 1, 13, 0.80);
+  --chrome: #c7c3d6;
+  --chrome-hi: #ffffff;
+  --chrome-mid: #8a85a3;
+  --chrome-lo: #3f3a5c;
+  --chrome-ink: #0a0a12;
+  --title-a: #1c0a5e;
+  --title-b: #7152d6;
+  --f-ui: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --f-disp: "VT323", "Courier New", monospace;
+
+  /* ---- existing component variables, repointed at the palette above ---- */
+  --bg: var(--space);
+  --bg-raised: rgba(16, 10, 42, 0.55);
+  --bg-code: #04010d;
+  --text: var(--ink);
+  --text-dim: var(--dim);
+  --accent: var(--signal);
+  --accent2: var(--cold);
   --red: #ff7a85;
   --amber: #e2b53e;
   --green: #3ddc84;
-  --border: rgba(255, 255, 255, 0.08);
-  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SF Mono', 'Consolas', monospace;
+  --border: rgba(156, 136, 230, 0.25);
+  --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+  color-scheme: dark;
 }
 
 html {
-  scroll-padding-top: 80px;
+  scroll-padding-top: 0;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(rgba(255, 51, 68, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 51, 68, 0.025) 1px, transparent 1px);
-  background-size: 36px 36px;
-  background-attachment: fixed;
+  background-color: var(--space);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 28px;
+  min-height: 100vh;
+}
+
+/* ---------- falling starfield background (behind the window) ---------- */
+.sky {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-color: var(--space);
+  background-image: url("/assets/img/retro/bg-far.gif");
+  background-size: 504px 388px;
+  background-repeat: repeat;
+  animation: sky-fall 100s linear infinite;
+}
+@keyframes sky-fall {
+  from { background-position: 0 0; }
+  to   { background-position: 0 388px; }
+}
+.veil {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.18) 2px 3px),
+    radial-gradient(ellipse at 50% 30%, rgba(120,80,220,0.14), rgba(0,0,0,0) 60%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky { animation: none; }
 }
 
 ::selection {
@@ -122,8 +165,8 @@ nav .links a.active {
 }
 
 nav .links a.active {
-  background: rgba(255, 51, 68, 0.08);
-  border: 1px solid rgba(255, 51, 68, 0.25);
+  background: rgba(255, 95, 166, 0.08);
+  border: 1px solid rgba(255, 95, 166, 0.25);
 }
 
 .page-header {
@@ -261,9 +304,9 @@ nav .links a.active {
   align-items: center;
   gap: 10px;
   padding: 8px 16px;
-  background: rgba(255, 51, 68, 0.08);
-  border: 1px solid rgba(255, 51, 68, 0.35);
-  box-shadow: 0 0 16px rgba(255, 51, 68, 0.12), inset 0 0 12px rgba(255, 51, 68, 0.05);
+  background: rgba(255, 95, 166, 0.08);
+  border: 1px solid rgba(255, 95, 166, 0.35);
+  box-shadow: 0 0 16px rgba(255, 95, 166, 0.12), inset 0 0 12px rgba(255, 95, 166, 0.05);
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
@@ -325,7 +368,7 @@ nav .links a.active {
 
 #hero .terminal-window {
   box-shadow:
-    0 24px 60px -24px rgba(255, 51, 68, 0.35),
+    0 24px 60px -24px rgba(255, 95, 166, 0.35),
     0 10px 30px rgba(0, 0, 0, 0.7);
 }
 
@@ -625,14 +668,14 @@ section+section {
 }
 
 .project-card:hover {
-  border-color: rgba(255, 51, 68, 0.55);
+  border-color: rgba(255, 95, 166, 0.55);
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px -24px rgba(255, 51, 68, 0.8);
+  box-shadow: 0 16px 34px -24px rgba(255, 95, 166, 0.8);
 }
 
 .project-card:focus-within {
   border-color: var(--accent);
-  outline: 2px solid rgba(255, 51, 68, 0.18);
+  outline: 2px solid rgba(255, 95, 166, 0.18);
   outline-offset: 3px;
 }
 
@@ -657,7 +700,7 @@ section+section {
 
 .project-placeholder {
   background:
-    linear-gradient(135deg, rgba(255, 51, 68, 0.05), transparent),
+    linear-gradient(135deg, rgba(255, 95, 166, 0.05), transparent),
     #050505;
 }
 
@@ -711,7 +754,7 @@ section+section {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(255, 51, 68, 0.5);
+  box-shadow: 0 0 10px rgba(255, 95, 166, 0.5);
 }
 
 .project-index {
@@ -835,7 +878,7 @@ section+section {
 .notes-more-card {
   border-style: dashed;
   background:
-    linear-gradient(135deg, rgba(255, 51, 68, 0.07), transparent 55%),
+    linear-gradient(135deg, rgba(255, 95, 166, 0.07), transparent 55%),
     var(--bg-raised);
 }
 
@@ -885,9 +928,9 @@ section+section {
 }
 
 .difficulty.hard {
-  background: rgba(255, 51, 68, 0.12);
-  color: #ff3344;
-  border: 1px solid rgba(255, 51, 68, 0.3);
+  background: rgba(255, 95, 166, 0.12);
+  color: #ff5fa6;
+  border: 1px solid rgba(255, 95, 166, 0.3);
 }
 
 .difficulty.insane {
@@ -1224,7 +1267,7 @@ section+section {
 }
 
 #contact {
-  background-image: radial-gradient(50% 90% at 50% 100%, rgba(255, 51, 68, 0.14), transparent 70%);
+  background-image: radial-gradient(50% 90% at 50% 100%, rgba(255, 95, 166, 0.14), transparent 70%);
 }
 
 /* ========== Footer ========== */
@@ -1428,7 +1471,7 @@ footer .prompt-line {
   background: var(--bg-raised);
   border: 1px solid #2a2a2a;
   border-radius: 8px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 51, 68, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 95, 166, 0.08);
   overflow: hidden;
 }
 
@@ -1491,7 +1534,7 @@ footer .prompt-line {
 }
 
 .pal-item[aria-selected="true"] {
-  background: rgba(255, 51, 68, 0.1);
+  background: rgba(255, 95, 166, 0.1);
   color: var(--accent);
 }
 
@@ -1622,10 +1665,10 @@ footer .prompt-line {
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid var(--accent, #ff3344);
+  border: 1px solid var(--accent, #ff5fa6);
   border-radius: 50%;
   background: var(--bg-raised, #131316);
-  color: var(--accent, #ff3344);
+  color: var(--accent, #ff5fa6);
   font: 700 24px/1 var(--font-mono, var(--mono, monospace));
   cursor: pointer;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
@@ -1633,16 +1676,185 @@ footer .prompt-line {
 }
 
 .back-to-top:hover {
-  background: var(--accent, #ff3344);
+  background: var(--accent, #ff5fa6);
   color: var(--bg, #0a0a0c);
   transform: translateY(-2px);
 }
 
 .back-to-top:focus-visible {
-  outline: 2px solid var(--accent, #ff3344);
+  outline: 2px solid var(--accent, #ff5fa6);
   outline-offset: 3px;
 }
 
 .back-to-top[hidden] {
   display: none;
+}
+
+/* =====================================================================
+   RETRO REWORK — "1997 browser window" chrome over a falling starfield.
+   Everything below overrides the component rules above; it reuses the
+   site's existing class names and the palette repointed at the top of
+   this file, rather than introducing a parallel design system.
+   ===================================================================== */
+
+h1, h2, h3, .hero h1, .section-header h2, .page-header h1,
+.card h3, .writeup-card .card-top h3, .project-title, .nlabel {
+  font-family: var(--f-disp);
+  letter-spacing: 0.03em;
+  font-weight: 400;
+}
+.section-header h2 { font-size: 30px; text-shadow: 0 0 12px rgba(156, 188, 255, 0.35); }
+.hero h1 { font-size: clamp(40px, 7vw, 64px); text-shadow: 2px 0 var(--signal), -2px 0 var(--cold); }
+.page-header h1 { font-size: clamp(36px, 6vw, 54px); }
+.writeup-card .card-top h3, .project-title { font-size: clamp(20px, 2.4vw, 26px); }
+
+/* ---------- browser window ---------- */
+.window {
+  position: relative; z-index: 1;
+  max-width: 1120px; margin: 0 auto;
+  background: var(--chrome);
+  border: 2px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
+  box-shadow: 0 0 0 1px #000, 0 18px 60px rgba(0, 0, 0, 0.7), 0 0 80px rgba(140, 90, 255, 0.20);
+  color: var(--chrome-ink);
+  font-family: var(--f-ui);
+}
+.titlebar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 3px 4px 3px 8px; margin: 2px;
+  background: linear-gradient(90deg, var(--title-a), var(--title-b));
+  color: #fff; font-weight: 700; font-size: 13px;
+}
+.titlebar .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wbtns { display: flex; gap: 2px; flex: none; }
+.wbtns i {
+  width: 16px; height: 14px; display: block; background: var(--chrome);
+  border: 1px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
+  position: relative;
+}
+.wbtns i::after { content: ""; position: absolute; background: var(--chrome-ink); }
+.wbtns i:nth-child(1)::after { left: 3px; bottom: 2px; width: 7px; height: 2px; }
+.wbtns i:nth-child(2)::after { left: 3px; top: 2px; width: 7px; height: 7px; background: none; border: 1px solid var(--chrome-ink); border-top-width: 2px; }
+.wbtns i:nth-child(3)::after { left: 3px; top: 5px; width: 8px; height: 2px; transform: rotate(45deg); }
+
+/* ---------- page area inside the window ---------- */
+main.page {
+  position: relative; margin: 2px; min-height: 60vh;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid; border-color: var(--chrome-lo) var(--chrome-hi) var(--chrome-hi) var(--chrome-lo);
+  padding: 6px clamp(14px, 3vw, 30px) 18px;
+  font-family: var(--font-mono);
+  text-shadow: 0.6px 0 rgba(255, 60, 140, 0.22), -0.6px 0 rgba(60, 200, 255, 0.22);
+}
+main.page .container { padding: 0; max-width: none; }
+main.page section,
+main.page .hero,
+main.page .page-header,
+main.page .nf404 {
+  padding-top: 24px;
+  border-top: none;
+}
+main.page section + section { border-top: 1px dashed var(--rule); }
+html { scroll-padding-top: 0; }
+
+/* ---------- toolbar nav (SiteNav, main variant) ---------- */
+nav.site-nav {
+  position: static;
+  background: var(--chrome);
+  color: var(--chrome-ink);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--chrome-mid);
+  padding: 6px 8px;
+  margin: 2px 2px 0;
+  font-family: var(--f-ui);
+}
+nav.site-nav .logo {
+  color: var(--chrome-ink);
+  font-family: var(--f-disp);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+nav.site-nav .logo .prompt { color: var(--title-b); }
+nav.site-nav .links { gap: 6px; }
+nav.site-nav .links a {
+  background: var(--chrome); color: var(--chrome-ink);
+  font: 11px/1.1 var(--f-ui);
+  border: 2px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
+  padding: 6px 12px; border-radius: 0;
+}
+nav.site-nav .links a:hover { filter: brightness(1.08); }
+nav.site-nav .links a.active {
+  border-color: var(--chrome-lo) var(--chrome-hi) var(--chrome-hi) var(--chrome-lo);
+  background: #b3b3bb; color: var(--chrome-ink);
+}
+nav.site-nav .nav-toggle { border-color: var(--chrome-mid); }
+nav.site-nav .nav-toggle span { background: var(--chrome-ink); }
+@media (max-width: 640px) {
+  nav.site-nav.open .links {
+    border-top-color: var(--chrome-mid);
+    background: var(--chrome);
+    margin: 0 -8px; padding: 10px 8px 4px;
+  }
+}
+
+/* ---------- article-variant nav (back link + title) ---------- */
+nav.site-nav .back {
+  color: var(--chrome-ink);
+  font: 12px var(--f-ui);
+}
+nav.site-nav .title {
+  font-family: var(--f-disp);
+  font-size: 18px;
+  color: var(--chrome-ink);
+}
+
+/* ---------- footer / statusbar ---------- */
+footer {
+  border-top: 1px solid var(--chrome-mid);
+  background: var(--chrome);
+  color: var(--chrome-ink);
+  margin: 0 2px 2px;
+  padding: 4px 8px;
+  font: 11px/1.4 var(--f-ui);
+  text-align: left;
+}
+footer .container { max-width: none; padding: 0; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+footer .prompt-line { color: var(--title-b); font-weight: 700; }
+
+/* ---------- focus & selection ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, .tb:focus-visible {
+  outline: 2px dotted var(--signal); outline-offset: 2px;
+}
+::selection { background: rgba(255, 95, 166, 0.45); color: #fff; }
+
+/* ---------- small chrome-bevel touch on buttons and badges ---------- */
+.cv-btn, #contact .contact-link[data-mail] {
+  border-radius: 0;
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.35), inset -1px -1px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(#7a5ae0, #2a1470);
+  border-color: #a88af0 #1a0c4a #1a0c4a #a88af0;
+  color: #fff;
+  text-shadow: 1px 1px #000;
+}
+.cv-btn:hover, #contact .contact-link[data-mail]:hover {
+  background: linear-gradient(#8fcbff, #2349c9);
+  border-color: #a88af0 #1a0c4a #1a0c4a #a88af0;
+  color: #fff;
+}
+.cv-btn.hire-btn {
+  background: linear-gradient(#ff6a9c, #b0206a);
+  border-color: #ffb3cf #4a0a2a #4a0a2a #ffb3cf;
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.35), inset -1px -1px rgba(0, 0, 0, 0.4);
+}
+.cv-btn.hire-btn:hover { background: linear-gradient(#ff8fb6, #d6327f); }
+
+/* ---------- terminal windows ---------- */
+.terminal-window { background: #04010d; border: 1px solid var(--rule); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); }
+.terminal-bar { background: var(--chrome); }
+
+/* ---------- 404 / page-header spacing (no longer compensating a fixed nav) ---------- */
+.nf404 { padding-top: 0 !important; }
+
+@media (max-width: 640px) {
+  footer .container { flex-direction: column; align-items: flex-start; }
 }
