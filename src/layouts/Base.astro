@@ -64,6 +64,10 @@ const ogImageUrl = new URL(withBase(ogImage), siteUrl).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#010007" />
+    {includePortfolioStyles && (
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap" />
+    )}
     {includePortfolioStyles && <link rel="stylesheet" href={withBase('/assets/css/style.css') + '?v=' + buildId} />}
     <slot name="head" />
     {includeThemeScript && <script is:inline src={withBase('/assets/js/theme.js')}></script>}
@@ -85,10 +89,26 @@ const ogImageUrl = new URL(withBase(ogImage), siteUrl).href;
     .skip-link:focus { top: 12px; outline: 2px solid #fff; outline-offset: 2px; }
   </style>
   <body class={bodyClass}>
+    {includePortfolioStyles && <div class="sky" aria-hidden="true"></div>}
+    {includePortfolioStyles && <div class="veil" aria-hidden="true"></div>}
     {skipLink && <a href="#main" class="skip-link">Skip to main content</a>}
-    {(includeNav && navVariant !== 'none') && <SiteNav active={activeNav} />}
-    {mainLandmark ? <main id="main"><slot /></main> : <slot />}
-    {(includeFooter && footerVariant !== 'none') && <SiteFooter message={footerMessage} />}
+    {includePortfolioStyles ? (
+      <div class="window">
+        <div class="titlebar">
+          <div class="t">0xR4sh - [{title}]</div>
+          <div class="wbtns" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        {(includeNav && navVariant !== 'none') && <SiteNav active={activeNav} />}
+        {mainLandmark ? <main id="main" class="page"><slot /></main> : <slot />}
+        {(includeFooter && footerVariant !== 'none') && <SiteFooter message={footerMessage} />}
+      </div>
+    ) : (
+      <>
+        {(includeNav && navVariant !== 'none') && <SiteNav active={activeNav} />}
+        {mainLandmark ? <main id="main"><slot /></main> : <slot />}
+        {(includeFooter && footerVariant !== 'none') && <SiteFooter message={footerMessage} />}
+      </>
+    )}
     <script>
       import "../scripts/reveal-email.js";
     </script>
